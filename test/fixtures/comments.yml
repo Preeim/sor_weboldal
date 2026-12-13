@@ -1,0 +1,11 @@
+one:
+  user: komlo
+  recipe: citrus_ipa
+  rating: 5
+  text: Nagyon jó recept, szuper lett az IPA!
+
+two:
+  user: gabor
+  recipe: oatmeal_stout
+  rating: 4
+  text: Selymes és finom kávés stout.

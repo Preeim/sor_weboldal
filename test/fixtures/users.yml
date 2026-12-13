@@ -1,0 +1,23 @@
+admin:
+  username: admin
+  email: admin@sorweboldal.hu
+  salt: a
+  encrypted_password: <%= Digest::SHA1.hexdigest('titoka') %>
+  role: <%= User.roles[:admin] %>
+  shipping_address: 1117 Budapest, Magyar tudósok körútja 2.
+
+gabor:
+  username: sorfozo_gabor
+  email: gabor@sorweboldal.hu
+  salt: g
+  encrypted_password: <%= Digest::SHA1.hexdigest('titokg') %>
+  role: <%= User.roles[:registered] %>
+  shipping_address: 1117 Budapest, Magyar tudósok körútja 2.
+
+komlo:
+  username: komlo_mester
+  email: komlo@sorweboldal.hu
+  salt: k
+  encrypted_password: <%= Digest::SHA1.hexdigest('titokk') %>
+  role: <%= User.roles[:registered] %>
+  shipping_address: 1051 Budapest, Bajcsy-Zsilinszky út 18.

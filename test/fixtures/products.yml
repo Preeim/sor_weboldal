@@ -1,0 +1,20 @@
+ipa:
+  name: Ködös Hajnal IPA
+  style: IPA
+  abv: 6.5
+  ibu: 58
+  price: 1290
+
+stout:
+  name: Éjféli Bársony Stout
+  style: Stout
+  abv: 7.2
+  ibu: 42
+  price: 1450
+
+lager:
+  name: Aranyászok Pilzeni
+  style: Lager
+  abv: 4.8
+  ibu: 24
+  price: 890

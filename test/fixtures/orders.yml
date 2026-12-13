@@ -1,0 +1,10 @@
+gabor_order:
+  user: gabor
+  order_number: SOR-2026-9001
+  customer_name: sorfozo_gabor
+  email: gabor@sorweboldal.hu
+  shipping_address: 1117 Budapest, Magyar tudósok körútja 2.
+  billing_address: 1117 Budapest, Magyar tudósok körútja 2.
+  payment_method: Bankkártyás teszt fizetés
+  status: Kiszállítva
+  note: Teszt rendelés

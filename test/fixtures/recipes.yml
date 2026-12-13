@@ -1,0 +1,31 @@
+citrus_ipa:
+  user: gabor
+  name: Balatoni Citrus IPA
+  style: American IPA
+  batch_size: 20
+  og: "1.062"
+  fg: "1.012"
+  malts: Pale Ale maláta (5.0 kg)
+  hops: Citra (30 g - 60 perc)
+  yeast: SafAle US-05
+  additives: Ír moszat (5 g)
+  mash_profile: 66 °C / 60 perc
+  boil_time: 60 perc
+  fermentation_temp: 19 °C (14 nap)
+  description: Frissítő citrusos házi IPA recept.
+
+oatmeal_stout:
+  user: komlo
+  name: Házi Kávés Oatmeal Stout
+  style: Oatmeal Stout
+  batch_size: 20
+  og: "1.058"
+  fg: "1.016"
+  malts: Maris Otter (4.2 kg), Zabpehely (0.5 kg)
+  hops: East Kent Goldings (40 g - 60 perc)
+  yeast: SafAle S-04
+  additives: Laktóz (0.2 kg)
+  mash_profile: 68 °C / 60 perc
+  boil_time: 60 perc
+  fermentation_temp: 18 °C (14 nap)
+  description: Krémes, kávés téli stout recept.
