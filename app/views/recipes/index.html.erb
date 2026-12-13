@@ -3,7 +3,11 @@
 <section class="recipes-section">
   <div class="section-header">
     <h2>Recept Blog</h2>
-    <%= link_to "+ Új recept posztolása", new_recipe_path, class: "btn btn-primary" %>
+    <% if logged_in? %>
+      <%= link_to "+ Új recept posztolása", new_recipe_path, class: "btn btn-primary" %>
+    <% else %>
+      <%= link_to "Belépés recept posztoláshoz", login_path, class: "btn btn-outline" %>
+    <% end %>
   </div>
 
   <%= form_with url: recipes_path, method: :get, class: "filter-bar" do %>
@@ -19,12 +23,25 @@
     <article class="recipe-card">
       <div class="recipe-left">
         <div class="recipe-title-box">
-          <h3><%= recipe.name %> <span class="badge"><%= recipe.style %></span></h3>
+          <div class="recipe-title-row">
+            <h3><%= recipe.name %> <span class="badge"><%= recipe.style %></span></h3>
+            <% if logged_in? && (@session_user.id == recipe.user_id || is_admin?) %>
+              <div class="recipe-owner-actions">
+                <%= link_to "Szerkesztés", edit_recipe_path(recipe), class: "btn btn-secondary btn-sm" %>
+                <%= button_to "Törlés", recipe_path(recipe), method: :delete,
+                      form: { class: "inline-form", data: { turbo_confirm: "Biztosan törlöd a(z) #{recipe.name} receptet?" } },
+                      class: "btn btn-danger btn-sm" %>
+              </div>
+            <% end %>
+          </div>
           <p class="recipe-meta">
             Szerző: <strong><%= recipe.user.username %></strong> |
             Cél mennyiség: <strong><%= recipe.batch_size %> L</strong> |
             OG: <strong><%= recipe.og %></strong> |
             FG: <strong><%= recipe.fg %></strong>
+            <% if recipe.average_rating %>
+              | Értékelés: <span class="rating"><%= recipe.average_rating %>/5 ★</span>
+            <% end %>
           </p>
         </div>
 
@@ -60,18 +77,30 @@
           <h4>Kommentek (<%= recipe.comments.size %>)</h4>
           <% recipe.comments.each do |comment| %>
             <div class="comment-item">
-              <strong><%= comment.user.username %></strong>
-              <span class="rating">(<%= comment.rating %>/5 ★)</span>
-              <small><%= comment.created_at.strftime("%Y-%m-%d") %></small>
+              <div class="comment-header">
+                <div>
+                  <strong><%= comment.user.username %></strong>
+                  <span class="rating">(<%= comment.rating %>/5 ★)</span>
+                  <small><%= comment.created_at.strftime("%Y-%m-%d") %></small>
+                </div>
+                <% if logged_in? && (@session_user.id == comment.user_id || is_admin?) %>
+                  <%= button_to "×", comment_path(comment), method: :delete,
+                        form: { class: "inline-form" }, class: "btn btn-danger btn-xs", title: "Komment törlése" %>
+                <% end %>
+              </div>
               <p><%= comment.text %></p>
             </div>
           <% end %>
 
-          <%= form_with model: @comment, url: add_recipe_comment_path, method: :post, class: "comment-form" do |form| %>
-            <%= form.hidden_field :recipe_id, value: recipe.id %>
-            <%= form.select :rating, [["5 ★ - Kiváló", 5], ["4 ★ - Jó", 4], ["3 ★ - Átlagos", 3], ["2 ★ - Gyenge", 2], ["1 ★ - Rossz", 1]] %>
-            <%= form.text_field :text, placeholder: "Írj kommentet...", required: true %>
-            <%= form.submit "Komment", class: "btn btn-secondary btn-sm" %>
+          <% if logged_in? %>
+            <%= form_with model: @comment, url: add_recipe_comment_path, method: :post, class: "comment-form" do |form| %>
+              <%= form.hidden_field :recipe_id, value: recipe.id %>
+              <%= form.select :rating, [["5 ★ - Kiváló", 5], ["4 ★ - Jó", 4], ["3 ★ - Átlagos", 3], ["2 ★ - Gyenge", 2], ["1 ★ - Rossz", 1]] %>
+              <%= form.text_field :text, placeholder: "Írj kommentet...", required: true %>
+              <%= form.submit "Komment", class: "btn btn-secondary btn-sm" %>
+            <% end %>
+          <% else %>
+            <p class="hint-text"><%= link_to "Jelentkezz be", login_path %> a kommenteléshez és értékeléshez!</p>
           <% end %>
         </div>
       </div>

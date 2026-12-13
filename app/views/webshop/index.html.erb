@@ -4,7 +4,12 @@
   <!-- Felső sor: cím és a látványtervben szereplő kattintható kosár darabszám ("Szám") -->
   <div class="webshop-topbar">
     <h2>Webshop &ndash; Kézműves sörök</h2>
-    <%= link_to "Kosár: #{@cart_count} db", cart_path, class: "cart-counter-badge", title: "Ugrás a kosár oldalra" %>
+    <div class="topbar-actions">
+      <% if is_admin? %>
+        <%= link_to "Termékek szerkesztése", products_path, class: "btn btn-secondary btn-sm" %>
+      <% end %>
+      <%= link_to "Kosár: #{@cart_count} db", cart_path, class: "cart-counter-badge", title: "Ugrás a kosár oldalra" %>
+    </div>
   </div>
 
   <!-- Szűrés típus, alkoholfok (ABV), keserűség (IBU) és ár szerint -->

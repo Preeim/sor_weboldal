@@ -24,6 +24,16 @@
         <div><strong>Megjegyzés:</strong> <%= @order.note %></div>
       <% end %>
     </div>
+
+    <% if is_admin? %>
+      <div class="admin-status-bar">
+        <%= form_with url: update_status_order_path(@order), method: :patch, class: "status-form" do %>
+          <label for="status"><strong>Admin státusz módosítás:</strong></label>
+          <%= select_tag :status, options_for_select(Order.statuses, @order.status) %>
+          <button type="submit" class="btn btn-secondary btn-sm">Státusz mentése</button>
+        <% end %>
+      </div>
+    <% end %>
   </div>
 
   <h3>Megrendelt termékek</h3>

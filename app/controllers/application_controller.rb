@@ -18,4 +18,18 @@ class ApplicationController < ActionController::Base
     @site_info = SiteInfo.default
     @cart_count = @session_user ? @session_user.cart_items.sum(:quantity) : 0
   end
+
+  def require_login
+    return if @session_user.present?
+
+    flash[:alert] = "A művelet elvégzéséhez bejelentkezés szükséges!"
+    redirect_to login_path
+  end
+
+  def require_admin
+    return if @session_user&.admin?
+
+    flash[:alert] = "Ez a funkció csak adminisztrátorok számára érhető el!"
+    redirect_to(@session_user ? root_path : login_path)
+  end
 end

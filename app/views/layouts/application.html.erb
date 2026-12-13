@@ -52,6 +52,7 @@
               <li><%= link_to "Profilom", datasheet_path(@session_user), class: ("active" if current_page?(datasheet_path(@session_user))) %></li>
               <li><%= link_to "Profil szerkesztése", profile_path(@session_user), class: ("active" if current_page?(profile_path(@session_user))) %></li>
               <% if is_admin? %>
+                <li><%= link_to "Termékek (Admin)", products_path, class: ("active" if request.path.start_with?("/products")) %></li>
                 <li><%= link_to "Felhasználók", users_path, class: ("active" if current_page?(users_path)) %></li>
               <% end %>
               <li><%= link_to "Kijelentkezés", logout_path %></li>

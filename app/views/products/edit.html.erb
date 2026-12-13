@@ -1,0 +1,10 @@
+<% content_for :title, "Termék szerkesztése - #{@site_info.title}" %>
+
+<section class="products-admin-section">
+  <div class="section-header">
+    <h2>Termék szerkesztése &ndash; <%= @product.name %></h2>
+    <%= link_to "← Vissza a terméklistához", products_path, class: "btn btn-outline" %>
+  </div>
+
+  <%= render "form", product: @product, submit_label: "Változtatások mentése" %>
+</section>

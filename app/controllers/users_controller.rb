@@ -1,4 +1,5 @@
 class UsersController < ApplicationController
+  before_action :require_admin, only: [ :index ]
   before_action :find_user, only: [ :show, :edit, :update ]
   before_action :authorize_profile_access, only: [ :show, :edit, :update ]
 

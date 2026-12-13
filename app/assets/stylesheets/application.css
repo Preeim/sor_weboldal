@@ -221,6 +221,56 @@ a:hover {
   font-size: 0.85rem;
 }
 
+.btn-xs {
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.topbar-actions,
+.recipe-owner-actions,
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.recipe-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-form,
+.status-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.admin-status-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e6dccf;
+}
+
+.status-form select {
+  padding: 5px 8px;
+  border: 1px solid #bcaaa4;
+  border-radius: 4px;
+}
+
 .badge {
   display: inline-block;
   background-color: #fef3c7;

@@ -1,0 +1,44 @@
+<% content_for :title, "Termékek kezelése (Admin) - #{@site_info.title}" %>
+
+<section class="products-admin-section">
+  <div class="section-header">
+    <h2>Terméklista szerkesztése (Admin)</h2>
+    <%= link_to "+ Új sör felvitele", new_product_path, class: "btn btn-primary" %>
+  </div>
+
+  <table class="simple-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Stílus</th>
+        <th>ABV (%)</th>
+        <th>IBU</th>
+        <th>Ár (Ft)</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product.id %></td>
+          <td><strong><%= product.name %></strong></td>
+          <td><span class="badge"><%= product.style %></span></td>
+          <td><%= product.abv %>%</td>
+          <td><%= product.ibu %></td>
+          <td><strong><%= product.price %> Ft</strong></td>
+          <td class="action-cell">
+            <%= link_to "Szerkesztés", edit_product_path(product), class: "btn btn-secondary btn-sm" %>
+            <%= button_to "Törlés", product_path(product), method: :delete,
+                  form: { class: "inline-form", data: { turbo_confirm: "Biztosan törlöd a(z) #{product.name} terméket?" } },
+                  class: "btn btn-danger btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="welcome-actions">
+    <%= link_to "Ugrás a Webshopba", webshop_path, class: "btn btn-outline" %>
+  </div>
+</section>

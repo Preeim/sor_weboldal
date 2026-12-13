@@ -10,7 +10,7 @@
   <% end %>
 
   <% if @cart_items.any? %>
-    <!-- Kosár elemei listázva + darabszám módosítása + Törlés gomb (látványterv szerint) -->
+    <!-- Kosár elemei listázva + működő darabszám módosítás + Törlés gomb -->
     <table class="cart-table">
       <thead>
         <tr>
@@ -30,14 +30,15 @@
             </td>
             <td><%= item.product.price %> Ft</td>
             <td>
-              <input type="number" value="<%= item.quantity %>" min="1" max="99" class="qty-input" aria-label="Darabszám">
+              <%= form_with url: update_cart_quantity_path(item), method: :patch, class: "qty-form" do %>
+                <%= number_field_tag :quantity, item.quantity, min: 0, max: 99, class: "qty-input", aria: { label: "Darabszám" } %>
+                <button type="submit" class="btn btn-secondary btn-sm">Frissít</button>
+              <% end %>
             </td>
             <td><strong><%= item.subtotal %> Ft</strong></td>
             <td>
-              <%= form_with url: remove_cart_item_path, method: :post, class: "inline-form" do %>
-                <%= hidden_field_tag :item_id, item.id %>
-                <button type="submit" class="btn btn-danger btn-sm">Törlés</button>
-              <% end %>
+              <%= button_to "Törlés", remove_cart_item_path(item), method: :delete,
+                    form: { class: "inline-form" }, class: "btn btn-danger btn-sm" %>
             </td>
           </tr>
         <% end %>
@@ -49,34 +50,38 @@
         </tr>
       </tfoot>
     </table>
+
+    <!-- Szállítási cím, email és Fizetés / Mégse (abort) lehetőség -->
+    <div class="checkout-box">
+      <h3>Gyors szállítási adatok és teszt fizetés</h3>
+
+      <%= form_with model: @order, url: checkout_cart_path, method: :post, class: "checkout-form" do |form| %>
+        <div class="form-group">
+          <%= form.label :shipping_address, "Szállítási / számlázási cím" %>
+          <%= form.text_field :shipping_address, placeholder: "1117 Budapest, Magyar tudósok körútja 2.", required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :email, "Email cím" %>
+          <%= form.email_field :email, placeholder: "vasarlo@pelda.hu", required: true %>
+        </div>
+
+        <div class="checkout-actions">
+          <%= form.submit "Fizetés (Teszt fizetés)", class: "btn btn-primary" %>
+          <%= link_to "Tovább a részletes megrendeléshez", new_order_path, class: "btn btn-secondary" %>
+        </div>
+      <% end %>
+
+      <%= form_with url: abort_cart_path, method: :post, class: "abort-form" do %>
+        <button type="submit" class="btn btn-outline">Rendelés megszakítása (Kosár ürítése)</button>
+        <%= link_to "Korábbi megrendeléseim", orders_path, class: "btn btn-outline" %>
+      <% end %>
+    </div>
   <% elsif logged_in? %>
-    <p class="empty-msg">A kosarad jelenleg üres. <%= link_to "Nézz körül a Webshopban!", webshop_path %></p>
-  <% end %>
-
-  <!-- Szállítási cím, email és Fizetés / Mégse (abort) lehetőség -->
-  <div class="checkout-box">
-    <h3>Szállítási és számlázási adatok</h3>
-
-    <%= form_with model: @order, url: checkout_cart_path, method: :post, class: "checkout-form" do |form| %>
-      <div class="form-group">
-        <%= form.label :shipping_address, "Szállítási / számlázási cím" %>
-        <%= form.text_field :shipping_address, placeholder: "1117 Budapest, Magyar tudósok körútja 2.", required: true %>
-      </div>
-
-      <div class="form-group">
-        <%= form.label :email, "Email cím" %>
-        <%= form.email_field :email, placeholder: "vasarlo@pelda.hu", required: true %>
-      </div>
-
-      <div class="checkout-actions">
-        <%= form.submit "Fizetés (Teszt fizetés)", class: "btn btn-primary" %>
-        <%= link_to "Tovább a részletes megrendeléshez", new_order_path, class: "btn btn-secondary" %>
-      </div>
-    <% end %>
-
-    <%= form_with url: abort_cart_path, method: :post, class: "abort-form" do %>
-      <button type="submit" class="btn btn-outline">Rendelés megszakítása (Abort)</button>
+    <p class="empty-msg">A kosarad jelenleg üres.</p>
+    <div class="welcome-actions">
+      <%= link_to "Tovább a Webshopba", webshop_path, class: "btn btn-primary" %>
       <%= link_to "Korábbi megrendeléseim", orders_path, class: "btn btn-outline" %>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 </section>

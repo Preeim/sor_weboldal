@@ -28,6 +28,9 @@
         <thead>
           <tr>
             <th>Rendelésszám</th>
+            <% if is_admin? %>
+              <th>Megrendelő</th>
+            <% end %>
             <th>Dátum</th>
             <th>Tételek</th>
             <th>Fizetési mód</th>
@@ -40,6 +43,9 @@
           <% @orders.each do |order| %>
             <tr>
               <td><strong><%= order.order_number %></strong></td>
+              <% if is_admin? %>
+                <td><%= order.customer_name %></td>
+              <% end %>
               <td><%= order.created_at.strftime("%Y-%m-%d %H:%M") %></td>
               <td><%= order.total_count %> db</td>
               <td><%= order.payment_method %></td>

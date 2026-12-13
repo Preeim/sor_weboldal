@@ -1,0 +1,5 @@
+<% content_for :title, "Recept szerkesztése - #{@site_info.title}" %>
+
+<section class="recipe-post-section">
+  <%= render "form", recipe: @recipe, heading: "Recept szerkesztése", submit_label: "Mentés" %>
+</section>

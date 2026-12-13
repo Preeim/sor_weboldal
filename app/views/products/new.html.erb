@@ -1,0 +1,10 @@
+<% content_for :title, "Új termék - #{@site_info.title}" %>
+
+<section class="products-admin-section">
+  <div class="section-header">
+    <h2>Új kézműves sör felvitele</h2>
+    <%= link_to "← Vissza a terméklistához", products_path, class: "btn btn-outline" %>
+  </div>
+
+  <%= render "form", product: @product, submit_label: "Termék mentése" %>
+</section>
