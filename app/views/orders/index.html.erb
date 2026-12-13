@@ -1,0 +1,63 @@
+<% content_for :title, "Korábbi megrendeléseim - #{@site_info.title}" %>
+
+<section class="orders-section">
+  <div class="section-header">
+    <h2>Korábbi megrendeléseim</h2>
+    <%= link_to "+ Új megrendelés", new_order_path, class: "btn btn-primary" %>
+  </div>
+
+  <% unless logged_in? %>
+    <div class="info-card">
+      <p>A korábbi megrendeléseid megtekintéséhez <%= link_to "jelentkezz be", login_path %> (teszt felhasználó: <code>sorfozo_gabor</code> / <code>titok</code>)!</p>
+    </div>
+  <% else %>
+    <!-- Szűrés státusz alapján -->
+    <%= form_with url: orders_path, method: :get, class: "filter-bar" do %>
+      <div class="filter-item">
+        <label for="status">Státusz:</label>
+        <%= select_tag :status, options_for_select([["Összes státusz", ""]] + @statuses.map { |s| [s, s] }, params[:status]) %>
+      </div>
+      <button type="submit" class="btn btn-secondary">Szűrés</button>
+      <% if params[:status].present? %>
+        <%= link_to "Összes", orders_path, class: "btn btn-outline" %>
+      <% end %>
+    <% end %>
+
+    <% if @orders.any? %>
+      <table class="simple-table orders-table">
+        <thead>
+          <tr>
+            <th>Rendelésszám</th>
+            <th>Dátum</th>
+            <th>Tételek</th>
+            <th>Fizetési mód</th>
+            <th>Státusz</th>
+            <th>Végösszeg</th>
+            <th>Művelet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @orders.each do |order| %>
+            <tr>
+              <td><strong><%= order.order_number %></strong></td>
+              <td><%= order.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+              <td><%= order.total_count %> db</td>
+              <td><%= order.payment_method %></td>
+              <td>
+                <span class="status-badge <%= order.status == 'Kiszállítva' ? 'status-done' : 'status-pending' %>">
+                  <%= order.status %>
+                </span>
+              </td>
+              <td><strong><%= order.total_price %> Ft</strong></td>
+              <td>
+                <%= link_to "Részletek", order_path(order), class: "btn btn-secondary btn-sm" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="empty-msg">Nincs megjeleníthető korábbi megrendelés.</p>
+    <% end %>
+  <% end %>
+</section>

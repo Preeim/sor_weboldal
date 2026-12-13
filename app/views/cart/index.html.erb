@@ -1,0 +1,82 @@
+<% content_for :title, "Kosár - #{@site_info.title}" %>
+
+<section class="cart-section">
+  <h2>Kosár és Fizetés</h2>
+
+  <% unless logged_in? %>
+    <div class="info-card">
+      <p>A személyes kosár megtekintéséhez és a rendelés leadásához <%= link_to "jelentkezz be", login_path %> vagy <%= link_to "regisztrálj", new_user_path %>!</p>
+    </div>
+  <% end %>
+
+  <% if @cart_items.any? %>
+    <!-- Kosár elemei listázva + darabszám módosítása + Törlés gomb (látványterv szerint) -->
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Termék (Lista eleme)</th>
+          <th>Egységár</th>
+          <th>Darabszám</th>
+          <th>Részösszeg</th>
+          <th>Művelet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @cart_items.each do |item| %>
+          <tr>
+            <td>
+              <strong><%= item.product.name %></strong>
+              <small>(<%= item.product.style %>)</small>
+            </td>
+            <td><%= item.product.price %> Ft</td>
+            <td>
+              <input type="number" value="<%= item.quantity %>" min="1" max="99" class="qty-input" aria-label="Darabszám">
+            </td>
+            <td><strong><%= item.subtotal %> Ft</strong></td>
+            <td>
+              <%= form_with url: remove_cart_item_path, method: :post, class: "inline-form" do %>
+                <%= hidden_field_tag :item_id, item.id %>
+                <button type="submit" class="btn btn-danger btn-sm">Törlés</button>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="text-right"><strong>Fizetendő végösszeg:</strong></td>
+          <td colspan="2"><strong><%= @total_price %> Ft</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+  <% elsif logged_in? %>
+    <p class="empty-msg">A kosarad jelenleg üres. <%= link_to "Nézz körül a Webshopban!", webshop_path %></p>
+  <% end %>
+
+  <!-- Szállítási cím, email és Fizetés / Mégse (abort) lehetőség -->
+  <div class="checkout-box">
+    <h3>Szállítási és számlázási adatok</h3>
+
+    <%= form_with model: @order, url: checkout_cart_path, method: :post, class: "checkout-form" do |form| %>
+      <div class="form-group">
+        <%= form.label :shipping_address, "Szállítási / számlázási cím" %>
+        <%= form.text_field :shipping_address, placeholder: "1117 Budapest, Magyar tudósok körútja 2.", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email, "Email cím" %>
+        <%= form.email_field :email, placeholder: "vasarlo@pelda.hu", required: true %>
+      </div>
+
+      <div class="checkout-actions">
+        <%= form.submit "Fizetés (Teszt fizetés)", class: "btn btn-primary" %>
+        <%= link_to "Tovább a részletes megrendeléshez", new_order_path, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+
+    <%= form_with url: abort_cart_path, method: :post, class: "abort-form" do %>
+      <button type="submit" class="btn btn-outline">Rendelés megszakítása (Abort)</button>
+      <%= link_to "Korábbi megrendeléseim", orders_path, class: "btn btn-outline" %>
+    <% end %>
+  </div>
+</section>

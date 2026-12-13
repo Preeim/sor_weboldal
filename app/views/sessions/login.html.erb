@@ -1,0 +1,51 @@
+<% content_for :title, "Bejelentkezés - #{@site_info.title}" %>
+
+<section class="auth-section">
+  <div class="auth-box">
+    <h2>Bejelentkezés</h2>
+
+    <%= form_with url: login_path, method: :post, class: "auth-form" do %>
+      <div class="form-group">
+        <label for="username">Felhasználónév</label>
+        <%= text_field_tag :username, params[:username], placeholder: "pl. sorfozo_gabor", required: true %>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Jelszó</label>
+        <%= password_field_tag :password, "", placeholder: "jelszó", required: true %>
+      </div>
+
+      <div class="auth-buttons">
+        <button type="submit" class="btn btn-primary">Belépés</button>
+        <%= link_to "Regisztráció", new_user_path, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+
+    <div class="auth-links">
+      <%= link_to "Elfelejtett jelszó?", forgotten_password_path %>
+    </div>
+  </div>
+
+  <div class="roles-box">
+    <h3>Adatbázisban szereplő felhasználók (teszteléshez)</h3>
+    <p class="hint-text">A kezdeti (seed) felhasználók jelszava egységesen: <code>titok</code></p>
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>Felhasználónév</th>
+          <th>Email</th>
+          <th>Szerepkör</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @sample_users.each do |u| %>
+          <tr>
+            <td><strong><%= u.username %></strong></td>
+            <td><%= u.email %></td>
+            <td><%= u.role_label %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

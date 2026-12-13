@@ -1,0 +1,96 @@
+<% content_for :title, "Megrendelés - #{@site_info.title}" %>
+
+<section class="order-new-section">
+  <div class="section-header">
+    <h2>Megrendelés leadása</h2>
+    <%= link_to "Vissza a kosárhoz", cart_path, class: "btn btn-outline" %>
+  </div>
+
+  <!-- Megrendelendő tételek összegzése -->
+  <div class="order-summary-card">
+    <h3>Rendelés összegzése</h3>
+    <% if @cart_items.any? %>
+      <table class="simple-table">
+        <thead>
+          <tr>
+            <th>Termék</th>
+            <th>Egységár</th>
+            <th>Mennyiség</th>
+            <th>Részösszeg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @cart_items.each do |item| %>
+            <tr>
+              <td>
+                <strong><%= item.product.name %></strong>
+                <small>(<%= item.product.style %>)</small>
+              </td>
+              <td><%= item.product.price %> Ft</td>
+              <td><%= item.quantity %> db</td>
+              <td><strong><%= item.subtotal %> Ft</strong></td>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="text-right"><strong>Fizetendő végösszeg:</strong></td>
+            <td><strong><%= @total_price %> Ft</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    <% else %>
+      <p class="empty-msg">
+        <% if logged_in? %>
+          Jelenleg nincs termék a kosaradban.
+        <% else %>
+          A kosarad tételeinek betöltéséhez <%= link_to "jelentkezz be", login_path %>!
+        <% end %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Szállítási, számlázási és fizetési adatok megadása (Order modellhez kötve) -->
+  <div class="order-form-card">
+    <h3>Szállítási, számlázási és fizetési adatok</h3>
+
+    <%= form_with model: @order, url: orders_path, method: :post, class: "order-form" do |form| %>
+      <div class="order-form-grid">
+        <div class="form-group">
+          <%= form.label :customer_name, "Megrendelő neve" %>
+          <%= form.text_field :customer_name, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :email, "Email cím" %>
+          <%= form.email_field :email, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :shipping_address, "Szállítási cím" %>
+          <%= form.text_field :shipping_address, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :billing_address, "Számlázási cím" %>
+          <%= form.text_field :billing_address, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :payment_method, "Fizetési mód" %>
+          <%= form.select :payment_method, @payment_methods %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :note, "Megjegyzés a futárnak (opcionális)" %>
+          <%= form.text_field :note, placeholder: "Pl. kapucsengő, szállítási időpont..." %>
+        </div>
+      </div>
+
+      <div class="order-form-actions">
+        <%= link_to "Mégse (Vissza a kosárhoz)", cart_path, class: "btn btn-outline" %>
+        <%= form.submit "Megrendelés véglegesítése", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</section>

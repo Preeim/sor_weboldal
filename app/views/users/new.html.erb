@@ -1,0 +1,50 @@
+<% content_for :title, "Regisztráció - #{@site_info.title}" %>
+
+<section class="auth-section">
+  <div class="auth-box">
+    <h2>Új felhasználó regisztrációja</h2>
+
+    <% if flash.now[:errors].present? %>
+      <div class="flash-alert"><%= flash.now[:errors] %></div>
+    <% end %>
+
+    <%= form_with model: @user, url: register_path, method: :post, class: "auth-form" do |form| %>
+      <div class="form-group">
+        <%= form.label :username, "Felhasználónév" %>
+        <%= form.text_field :username, placeholder: "pl. uj_sorfozo", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email, "Email cím" %>
+        <%= form.email_field :email, placeholder: "pelda@sorweboldal.hu", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :shipping_address, "Szállítási cím (opcionális)" %>
+        <%= form.text_field :shipping_address, placeholder: "1117 Budapest, ..." %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password, "Jelszó" %>
+        <%= form.password_field :password, placeholder: "jelszó", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password_confirmation, "Jelszó újra" %>
+        <%= form.password_field :password_confirmation, placeholder: "jelszó megerősítése", required: true %>
+      </div>
+
+      <% if is_admin? %>
+        <div class="form-group">
+          <%= form.label :role, "Szerepkör" %>
+          <%= form.select :role, [["Regisztrált felhasználó", "registered"], ["Adminisztrátor", "admin"]] %>
+        </div>
+      <% end %>
+
+      <div class="auth-buttons">
+        <%= form.submit "Regisztráció", class: "btn btn-primary" %>
+        <%= link_to "Vissza a belépéshez", login_path, class: "btn btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</section>

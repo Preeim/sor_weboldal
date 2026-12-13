@@ -1,0 +1,63 @@
+<% content_for :title, "Megrendelés #{@order.order_number} - #{@site_info.title}" %>
+
+<section class="order-detail-section">
+  <div class="section-header">
+    <h2>Megrendelés részletei &ndash; <%= @order.order_number %></h2>
+    <%= link_to "← Korábbi megrendeléseim", orders_path, class: "btn btn-outline" %>
+  </div>
+
+  <div class="order-meta-card">
+    <div class="order-meta-grid">
+      <div><strong>Rendelésszám:</strong> <%= @order.order_number %></div>
+      <div><strong>Dátum:</strong> <%= @order.created_at.strftime("%Y-%m-%d %H:%M") %></div>
+      <div>
+        <strong>Státusz:</strong>
+        <span class="status-badge <%= @order.status == 'Kiszállítva' ? 'status-done' : 'status-pending' %>">
+          <%= @order.status %>
+        </span>
+      </div>
+      <div><strong>Megrendelő:</strong> <%= @order.customer_name %> (<%= @order.email %>)</div>
+      <div><strong>Szállítási cím:</strong> <%= @order.shipping_address %></div>
+      <div><strong>Számlázási cím:</strong> <%= @order.billing_address %></div>
+      <div><strong>Fizetési mód:</strong> <%= @order.payment_method %></div>
+      <% if @order.note.present? %>
+        <div><strong>Megjegyzés:</strong> <%= @order.note %></div>
+      <% end %>
+    </div>
+  </div>
+
+  <h3>Megrendelt termékek</h3>
+  <table class="simple-table">
+    <thead>
+      <tr>
+        <th>Termék</th>
+        <th>Stílus</th>
+        <th>Egységár</th>
+        <th>Darabszám</th>
+        <th>Részösszeg</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr>
+          <td><strong><%= item.product.name %></strong></td>
+          <td><span class="badge"><%= item.product.style %></span></td>
+          <td><%= item.unit_price %> Ft</td>
+          <td><%= item.quantity %> db</td>
+          <td><strong><%= item.subtotal %> Ft</strong></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" class="text-right"><strong>Összesen (<%= @order.total_count %> db):</strong></td>
+        <td><strong><%= @order.total_price %> Ft</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="welcome-actions">
+    <%= link_to "Vissza a korábbi megrendelésekhez", orders_path, class: "btn btn-secondary" %>
+    <%= link_to "Tovább a Webshopba", webshop_path, class: "btn btn-primary" %>
+  </div>
+</section>

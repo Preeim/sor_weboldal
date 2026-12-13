@@ -1,0 +1,50 @@
+<% content_for :title, "Profil szerkesztése - #{@site_info.title}" %>
+
+<section class="auth-section">
+  <div class="auth-box">
+    <h2>Profil szerkesztése</h2>
+
+    <% if flash.now[:errors].present? %>
+      <div class="flash-alert"><%= flash.now[:errors] %></div>
+    <% end %>
+
+    <%= form_with model: @user, url: update_profile_path(@user), method: :patch, class: "auth-form" do |form| %>
+      <div class="form-group">
+        <%= form.label :username, "Felhasználónév" %>
+        <%= form.text_field :username, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :email, "Email cím" %>
+        <%= form.email_field :email, required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :shipping_address, "Alapértelmezett szállítási cím" %>
+        <%= form.text_field :shipping_address %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password, "Új jelszó (hagyd üresen, ha nem változtatod)" %>
+        <%= form.password_field :password, placeholder: "új jelszó (opcionális)" %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :password_confirmation, "Új jelszó újra" %>
+        <%= form.password_field :password_confirmation, placeholder: "új jelszó megerősítése" %>
+      </div>
+
+      <% if is_admin? %>
+        <div class="form-group">
+          <%= form.label :role, "Szerepkör" %>
+          <%= form.select :role, [["Regisztrált felhasználó", "registered"], ["Adminisztrátor", "admin"]] %>
+        </div>
+      <% end %>
+
+      <div class="auth-buttons">
+        <%= form.submit "Mentés", class: "btn btn-primary" %>
+        <%= link_to "Adatlap", datasheet_path(@user), class: "btn btn-outline" %>
+      </div>
+    <% end %>
+  </div>
+</section>

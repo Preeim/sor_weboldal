@@ -1,0 +1,19 @@
+<% content_for :title, "Profil - #{@site_info.title}" %>
+
+<section class="profile-section">
+  <div class="section-header">
+    <h2>Felhasználói adatlap</h2>
+    <%= link_to "Profil szerkesztése", profile_path(@user), class: "btn btn-primary" %>
+  </div>
+
+  <div class="order-meta-card">
+    <div class="order-meta-grid">
+      <div><strong>Felhasználónév:</strong> <%= @user.username %></div>
+      <div><strong>Email cím:</strong> <%= @user.email %></div>
+      <div><strong>Szerepkör:</strong> <%= @user.role_label %></div>
+      <div><strong>Szállítási cím:</strong> <%= @user.shipping_address.presence || "Nincs megadva" %></div>
+      <div><strong>Saját receptek:</strong> <%= @user.recipes.count %> db</div>
+      <div><strong>Megrendelések:</strong> <%= @user.orders.count %> db</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<% content_for :title, "Főoldal - #{@site_info.title}" %>
+
+<section class="welcome-section">
+  <h2><%= @site_info.welcome_heading %></h2>
+  <p class="lead-text"><%= @site_info.description %></p>
+
+  <div class="info-card">
+    <h3>Weboldalismertető &ndash; Főbb funkciók</h3>
+    <ul>
+      <% @site_info.features.each do |feature| %>
+        <li><%= feature %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <h3>Kiemelt sörök a Webshopból</h3>
+  <div class="mini-grid">
+    <% @featured_products.each do |product| %>
+      <div class="mini-card">
+        <img src="/images/beer.svg" alt="<%= product.name %>" class="mini-img">
+        <strong><%= product.name %></strong>
+        <span><%= product.style %> &bull; <%= product.abv %>% &bull; <%= product.price %> Ft</span>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="welcome-actions">
+    <%= link_to "Tovább a Webshopba", webshop_path, class: "btn btn-primary" %>
+    <%= link_to "Közösségi Receptek megtekintése (#{@latest_recipes.size} db)", recipes_path, class: "btn btn-secondary" %>
+  </div>
+</section>

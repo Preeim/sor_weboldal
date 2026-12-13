@@ -1,14 +1,44 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # Főoldal (Main képernyőterv)
+  root "home#index"
+  get "main", to: "home#index", as: :main
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Bejelentkezés és kijelentkezés (SessionsController - Pluto minta)
+  get "login", to: "sessions#login", as: :login
+  post "login", to: "sessions#create"
+  match "logout", to: "sessions#destroy", as: :logout, via: [ :get, :delete ]
+
+  # Felhasználókezelés: regisztráció, profil megtekintés/szerkesztés, elfelejtett jelszó
+  get "users", to: "users#index", as: :users
+  get "users/new", to: "users#new", as: :new_user
+  post "users/create", to: "users#create", as: :register
+  get "users/forgotten", to: "users#forgotten", as: :forgotten_password
+  post "users/recover", to: "users#recover", as: :recover_password
+  get "users/show/:id", to: "users#show", as: :datasheet
+  get "users/edit/:id", to: "users#edit", as: :profile
+  match "users/update/:id", to: "users#update", as: :update_profile, via: [ :put, :patch ]
+
+  # Receptek blog és Új recept felvitele (Recept Blog és Recept Post képernyőtervek)
+  get "recipes", to: "recipes#index", as: :recipes
+  get "recipes/new", to: "recipes#new", as: :new_recipe
+  post "recipes", to: "recipes#create"
+  post "recipes/comment", to: "recipes#add_comment", as: :add_recipe_comment
+
+  # Webshop katalógus (Webshop képernyőterv)
+  get "webshop", to: "webshop#index", as: :webshop
+  post "webshop/add_to_cart", to: "webshop#add_to_cart", as: :add_to_cart
+
+  # Kosár és fizetés oldal (Kosár képernyőterv)
+  get "cart", to: "cart#index", as: :cart
+  post "cart/checkout", to: "cart#checkout", as: :checkout_cart
+  post "cart/remove", to: "cart#remove_item", as: :remove_cart_item
+  post "cart/abort", to: "cart#abort_order", as: :abort_cart
+
+  # Megrendelés és Korábbi megrendeléseim oldalak
+  get "orders", to: "orders#index", as: :orders
+  get "orders/new", to: "orders#new", as: :new_order
+  post "orders", to: "orders#create"
+  get "orders/:id", to: "orders#show", as: :order
 end

@@ -1,0 +1,65 @@
+<% content_for :title, "Webshop - #{@site_info.title}" %>
+
+<section class="webshop-section">
+  <!-- Felső sor: cím és a látványtervben szereplő kattintható kosár darabszám ("Szám") -->
+  <div class="webshop-topbar">
+    <h2>Webshop &ndash; Kézműves sörök</h2>
+    <%= link_to "Kosár: #{@cart_count} db", cart_path, class: "cart-counter-badge", title: "Ugrás a kosár oldalra" %>
+  </div>
+
+  <!-- Szűrés típus, alkoholfok (ABV), keserűség (IBU) és ár szerint -->
+  <%= form_with url: webshop_path, method: :get, class: "filter-bar" do %>
+    <div class="filter-item">
+      <label for="style">Típus:</label>
+      <%= select_tag :style, options_for_select([["Összes típus", ""]] + @styles.map { |s| [s, s] }, params[:style]) %>
+    </div>
+
+    <div class="filter-item">
+      <label for="max_abv">Max ABV (%):</label>
+      <%= number_field_tag :max_abv, params[:max_abv], step: 0.1, placeholder: "pl. 6.5" %>
+    </div>
+
+    <div class="filter-item">
+      <label for="max_ibu">Max IBU:</label>
+      <%= number_field_tag :max_ibu, params[:max_ibu], placeholder: "pl. 50" %>
+    </div>
+
+    <div class="filter-item">
+      <label for="max_price">Max ár (Ft):</label>
+      <%= number_field_tag :max_price, params[:max_price], placeholder: "pl. 1300" %>
+    </div>
+
+    <button type="submit" class="btn btn-secondary">Szűrés</button>
+    <%= link_to "Alaphelyzet", webshop_path, class: "btn btn-outline" %>
+  <% end %>
+
+  <!-- Termékrács (3 oszlop a látványterv szerint: KÉP, alatta Név és Kosár gomb) -->
+  <div class="product-grid">
+    <% @products.each do |product| %>
+      <div class="product-card">
+        <div class="product-image">
+          <img src="/images/beer.svg" alt="<%= product.name %>">
+        </div>
+
+        <div class="product-specs">
+          <span class="badge"><%= product.style %></span>
+          <span>ABV: <%= product.abv %>%</span>
+          <span>IBU: <%= product.ibu %></span>
+          <strong><%= product.price %> Ft</strong>
+        </div>
+
+        <div class="product-footer">
+          <span class="product-name"><%= product.name %></span>
+          <%= form_with url: add_to_cart_path, method: :post, class: "inline-form" do %>
+            <%= hidden_field_tag :product_id, product.id %>
+            <button type="submit" class="btn btn-primary btn-sm">Kosár</button>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @products.empty? %>
+    <p class="empty-msg">Nincs a szűrési feltételeknek megfelelő sör.</p>
+  <% end %>
+</section>

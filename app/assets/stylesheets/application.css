@@ -1,10 +1,763 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Alap stíluslap a Kézműves Sör Webshop és Receptmegosztó alkalmazáshoz
  */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f3eb;
+  color: #2b2118;
+  line-height: 1.5;
+}
+
+a {
+  color: #8b4513;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- Fő keret (Layout) --- */
+.page-wrapper {
+  max-width: 1200px;
+  margin: 20px auto;
+  background-color: #ffffff;
+  border: 2px solid #4a3525;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.site-header {
+  background-color: #3e2723;
+  color: #fff8e7;
+  text-align: center;
+  padding: 18px 20px;
+  border-bottom: 2px solid #4a3525;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.site-header h1 a {
+  color: #fff8e7;
+  text-decoration: none;
+}
+
+.layout-columns {
+  display: grid;
+  grid-template-columns: 190px 1fr 200px;
+  min-height: 620px;
+}
+
+/* Bal oldali navigációs sáv (Nav Bar) */
+.sidebar-nav {
+  background-color: #fcf8f0;
+  border-right: 2px solid #d7ccc8;
+  padding: 16px;
+}
+
+.sidebar-nav h2,
+.sidebar-ads h2 {
+  font-size: 1.05rem;
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d7ccc8;
+  color: #4e342e;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 8px;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #3e2723;
+  font-weight: bold;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  background-color: #d97706;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Középső fő tartalom */
+.main-content {
+  padding: 24px;
+}
+
+/* Jobb oldali reklámsáv (Reklám) */
+.sidebar-ads {
+  background-color: #fcf8f0;
+  border-left: 2px solid #d7ccc8;
+  padding: 16px;
+}
+
+.ad-box {
+  background-color: #fffbeb;
+  border: 1px dashed #b45309;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.ad-box p {
+  margin: 6px 0 0;
+}
+
+.site-footer {
+  background-color: #efebe4;
+  border-top: 2px solid #d7ccc8;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.85rem;
+  color: #5d4037;
+}
+
+/* --- Visszajelző üzenet és gombok --- */
+.flash-notice {
+  background-color: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.flash-alert {
+  background-color: #fee2e2;
+  border: 1px solid #dc2626;
+  color: #7f1d1d;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.user-status-box {
+  background-color: #fef3c7;
+  border: 1px solid #d97706;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #4e342e;
+}
+
+.auth-links {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.hint-text {
+  font-size: 0.9rem;
+  color: #5d4037;
+  margin-top: 0;
+}
+
+.empty-msg {
+  color: #5d4037;
+  font-style: italic;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #b45309;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #5d4037;
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  border-color: #8d6e63;
+  color: #4e342e;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #fef3c7;
+  border: 1px solid #d97706;
+  color: #92400e;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* --- Főoldal (Main) --- */
+.welcome-section h2 {
+  margin-top: 0;
+  color: #3e2723;
+}
+
+.lead-text {
+  font-size: 1.05rem;
+}
+
+.info-card {
+  background-color: #faf6ee;
+  border: 1px solid #dfd3c3;
+  border-radius: 6px;
+  padding: 16px;
+  margin: 18px 0;
+}
+
+.info-card h3 {
+  margin-top: 0;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mini-card {
+  border: 1px solid #dfd3c3;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  background-color: #fffdf9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* --- Űrlapok és Login/Register oldal --- */
+.auth-box {
+  max-width: 420px;
+  margin: 0 auto 28px;
+  padding: 20px;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  background-color: #fffdf9;
+  text-align: center;
+}
+
+.auth-box h2 {
+  margin-top: 0;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bcaaa4;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.auth-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.auth-buttons .btn {
+  flex: 1;
+}
+
+/* Táblázatok */
+.simple-table,
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+
+.simple-table th,
+.simple-table td,
+.cart-table th,
+.cart-table td {
+  border: 1px solid #d7ccc8;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.simple-table th,
+.cart-table th {
+  background-color: #f5efe6;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+/* --- Szűrő sáv --- */
+.section-header,
+.webshop-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.section-header h2,
+.webshop-topbar h2 {
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  background-color: #faf6ee;
+  border: 1px solid #dfd3c3;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 6px 8px;
+  border: 1px solid #bcaaa4;
+  border-radius: 4px;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+}
+
+.filter-item input {
+  width: 110px;
+}
+
+/* --- Recept Blog oldal --- */
+.recipe-card {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  border: 2px solid #8d6e63;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+}
+
+.recipe-left {
+  border-right: 1px solid #d7ccc8;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-title-box {
+  padding: 12px 16px;
+  border-bottom: 1px solid #d7ccc8;
+  background-color: #fcf8f0;
+}
+
+.recipe-title-box h3 {
+  margin: 0 0 6px;
+}
+
+.recipe-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #5d4037;
+}
+
+.recipe-description-box {
+  padding: 14px 16px;
+}
+
+.recipe-description-box h4 {
+  margin: 12px 0 6px;
+}
+
+.steps-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.recipe-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-image-box {
+  padding: 12px;
+  border-bottom: 1px solid #d7ccc8;
+  text-align: center;
+  background-color: #fffdf9;
+}
+
+.recipe-image-box img {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.recipe-image-caption {
+  margin: 8px 0 0;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #4e342e;
+}
+
+.recipe-comments-box {
+  padding: 12px;
+  flex: 1;
+}
+
+.recipe-comments-box h4 {
+  margin: 0 0 8px;
+}
+
+.comment-item {
+  background-color: #faf6ee;
+  border: 1px solid #e6dccf;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.comment-item p {
+  margin: 4px 0 0;
+}
+
+.rating {
+  color: #b45309;
+  font-weight: bold;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.comment-form input,
+.comment-form select {
+  padding: 6px;
+  border: 1px solid #bcaaa4;
+  border-radius: 4px;
+}
+
+/* --- Új recept post oldal --- */
+.recipe-post-card {
+  border: 2px solid #8d6e63;
+  border-radius: 6px;
+  background-color: #fffdf9;
+  overflow: hidden;
+}
+
+.recipe-post-header {
+  background-color: #fcf8f0;
+  border-bottom: 1px solid #d7ccc8;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.recipe-post-header h2 {
+  margin: 0;
+}
+
+.recipe-post-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.recipe-post-left {
+  padding: 16px;
+  border-right: 1px solid #d7ccc8;
+}
+
+.recipe-post-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-box {
+  padding: 16px;
+  border-bottom: 1px solid #d7ccc8;
+  background-color: #faf6ee;
+}
+
+.upload-box h4,
+.description-input-box h4,
+.recipe-post-left h4 {
+  margin-top: 0;
+}
+
+.description-input-box {
+  padding: 16px;
+}
+
+.form-row-inline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.recipe-post-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-top: 1px solid #d7ccc8;
+  background-color: #fcf8f0;
+}
+
+/* --- Webshop oldal --- */
+.cart-counter-badge {
+  background-color: #fef3c7;
+  border: 2px solid #b45309;
+  color: #78350f;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.cart-counter-badge:hover {
+  background-color: #fde68a;
+  text-decoration: none;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.product-card {
+  border: 2px solid #8d6e63;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-image {
+  padding: 12px;
+  text-align: center;
+  background-color: #fffdf9;
+  border-bottom: 1px solid #d7ccc8;
+}
+
+.product-image img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+
+.product-specs {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid #eee5d8;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: #fcf8f0;
+  margin-top: auto;
+}
+
+.product-name {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+/* --- Kosár oldal --- */
+.qty-input {
+  width: 64px;
+  padding: 4px 6px;
+  border: 1px solid #bcaaa4;
+  border-radius: 4px;
+}
+
+.checkout-box {
+  max-width: 480px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  background-color: #fffdf9;
+}
+
+.checkout-box h3 {
+  margin-top: 0;
+}
+
+.checkout-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.abort-form {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- Megrendelés és Korábbi megrendeléseim oldalak --- */
+.order-summary-card,
+.order-form-card,
+.order-meta-card {
+  background-color: #fffdf9;
+  border: 1px solid #d7ccc8;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.order-summary-card h3,
+.order-form-card h3 {
+  margin-top: 0;
+}
+
+.order-form-grid,
+.order-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.order-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e6dccf;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+
+.status-done {
+  background-color: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #166534;
+}
+
+.status-pending {
+  background-color: #fef3c7;
+  border: 1px solid #d97706;
+  color: #92400e;
+}
+
+/* Reszponzív töréspont kisebb képernyőkre */
+@media (max-width: 900px) {
+  .layout-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-nav,
+  .sidebar-ads {
+    border: none;
+    border-bottom: 1px solid #d7ccc8;
+  }
+
+  .product-grid,
+  .mini-grid,
+  .recipe-card,
+  .recipe-post-grid,
+  .order-form-grid,
+  .order-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

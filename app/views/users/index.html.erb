@@ -1,0 +1,32 @@
+<% content_for :title, "Felhasználók - #{@site_info.title}" %>
+
+<section class="users-section">
+  <div class="section-header">
+    <h2>Felhasználók listája</h2>
+    <%= link_to "+ Új felhasználó", new_user_path, class: "btn btn-primary" %>
+  </div>
+
+  <table class="simple-table">
+    <thead>
+      <tr>
+        <th>Felhasználónév</th>
+        <th>Email</th>
+        <th>Szerepkör</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><strong><%= link_to user.username, datasheet_path(user) %></strong></td>
+          <td><%= user.email %></td>
+          <td><%= user.role_label %></td>
+          <td>
+            <%= link_to "Adatlap", datasheet_path(user), class: "btn btn-outline btn-sm" %>
+            <%= link_to "Szerkesztés", profile_path(user), class: "btn btn-secondary btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

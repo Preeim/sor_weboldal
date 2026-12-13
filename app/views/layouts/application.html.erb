@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="hu">
   <head>
-    <title><%= content_for(:title) || "Sor Weboldal" %></title>
+    <title><%= content_for(:title) || @site_info.title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Sor Weboldal">
@@ -11,19 +11,85 @@
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <div class="page-wrapper">
+      <!-- Felső fejléc (Cím) -->
+      <header class="site-header">
+        <h1><%= link_to @site_info.title, root_path %></h1>
+      </header>
+
+      <!-- Háromoszlopos elrendezés a látványterv alapján: Nav Bar | Tartalom | Reklám -->
+      <div class="layout-columns">
+        <!-- Bal oldali navigációs sáv (Nav Bar) -->
+        <nav class="sidebar-nav">
+          <h2>Nav Bar</h2>
+
+          <% if logged_in? %>
+            <div class="user-status-box">
+              <strong><%= @session_user.username %></strong>
+              <small><%= @session_user.role_label %></small>
+            </div>
+          <% end %>
+
+          <ul>
+            <li><%= link_to "Main (Főoldal)", root_path, class: ("active" if current_page?(root_path) || current_page?(main_path)) %></li>
+            <li><%= link_to "Webshop", webshop_path, class: ("active" if current_page?(webshop_path)) %></li>
+            <li><%= link_to "Kosár (#{@cart_count})", cart_path, class: ("active" if current_page?(cart_path)) %></li>
+            <li><%= link_to "Megrendelés", new_order_path, class: ("active" if current_page?(new_order_path)) %></li>
+            <li><%= link_to "Korábbi megrendeléseim", orders_path, class: ("active" if current_page?(orders_path) || request.path.match?(%r{\A/orders/\d+\z})) %></li>
+            <li><%= link_to "Recipes (Blog)", recipes_path, class: ("active" if current_page?(recipes_path)) %></li>
+            <li><%= link_to "Új recept post", new_recipe_path, class: ("active" if current_page?(new_recipe_path)) %></li>
+
+            <% if logged_in? %>
+              <li><%= link_to "Profilom", datasheet_path(@session_user), class: ("active" if current_page?(datasheet_path(@session_user))) %></li>
+              <li><%= link_to "Profil szerkesztése", profile_path(@session_user), class: ("active" if current_page?(profile_path(@session_user))) %></li>
+              <% if is_admin? %>
+                <li><%= link_to "Felhasználók", users_path, class: ("active" if current_page?(users_path)) %></li>
+              <% end %>
+              <li><%= link_to "Kijelentkezés", logout_path %></li>
+            <% else %>
+              <li><%= link_to "Belépés", login_path, class: ("active" if current_page?(login_path)) %></li>
+              <li><%= link_to "Regisztráció", new_user_path, class: ("active" if current_page?(new_user_path)) %></li>
+            <% end %>
+          </ul>
+        </nav>
+
+        <!-- Középső fő tartalom -->
+        <main class="main-content">
+          <% if flash[:notice].present? %>
+            <div class="flash-notice"><%= flash[:notice] %></div>
+          <% end %>
+
+          <% if flash[:alert].present? %>
+            <div class="flash-alert"><%= flash[:alert] %></div>
+          <% end %>
+
+          <%= yield %>
+        </main>
+
+        <!-- Jobb oldali reklámsáv (Reklám) -->
+        <aside class="sidebar-ads">
+          <h2>Reklám</h2>
+          <% @site_info.ads.each do |ad| %>
+            <div class="ad-box">
+              <strong><%= ad[:title] %></strong>
+              <p><%= ad[:text] %></p>
+            </div>
+          <% end %>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <p>Kézműves Sör Webshop és Receptmegosztó &ndash; Hevesi Gábor Bánk (BUODTR)</p>
+      </footer>
+    </div>
   </body>
 </html>

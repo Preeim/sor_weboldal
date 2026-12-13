@@ -4,4 +4,18 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  before_action :find_session_user
+  before_action :load_layout_data
+
+  private
+
+  def find_session_user
+    @session_user = User.find_by(id: session[:user]) if session[:user]
+  end
+
+  def load_layout_data
+    @site_info = SiteInfo.default
+    @cart_count = @session_user ? @session_user.cart_items.sum(:quantity) : 0
+  end
 end

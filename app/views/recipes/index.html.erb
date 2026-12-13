@@ -1,0 +1,84 @@
+<% content_for :title, "Recept Blog - #{@site_info.title}" %>
+
+<section class="recipes-section">
+  <div class="section-header">
+    <h2>Recept Blog</h2>
+    <%= link_to "+ Új recept posztolása", new_recipe_path, class: "btn btn-primary" %>
+  </div>
+
+  <%= form_with url: recipes_path, method: :get, class: "filter-bar" do %>
+    <%= text_field_tag :query, params[:query], placeholder: "Keresés név vagy stílus alapján..." %>
+    <button type="submit" class="btn btn-secondary">Keresés</button>
+    <% if params[:query].present? %>
+      <%= link_to "Összes", recipes_path, class: "btn btn-outline" %>
+    <% end %>
+  <% end %>
+
+  <% @recipes.each do |recipe| %>
+    <!-- Látványterv szerinti kártya: bal oldalon Cím + Leírás, jobb oldalon Kép + Komment -->
+    <article class="recipe-card">
+      <div class="recipe-left">
+        <div class="recipe-title-box">
+          <h3><%= recipe.name %> <span class="badge"><%= recipe.style %></span></h3>
+          <p class="recipe-meta">
+            Szerző: <strong><%= recipe.user.username %></strong> |
+            Cél mennyiség: <strong><%= recipe.batch_size %> L</strong> |
+            OG: <strong><%= recipe.og %></strong> |
+            FG: <strong><%= recipe.fg %></strong>
+          </p>
+        </div>
+
+        <div class="recipe-description-box">
+          <p><%= recipe.description %></p>
+
+          <h4>Hozzávalók</h4>
+          <table class="simple-table">
+            <tbody>
+              <tr><th>Maláták (kg)</th><td><%= recipe.malts %></td></tr>
+              <tr><th>Komlók (g, idő)</th><td><%= recipe.hops %></td></tr>
+              <tr><th>Élesztő</th><td><%= recipe.yeast %></td></tr>
+              <tr><th>Adalékok</th><td><%= recipe.additives %></td></tr>
+            </tbody>
+          </table>
+
+          <h4>Főzési lépések</h4>
+          <ul class="steps-list">
+            <li><strong>Cefrézési profil:</strong> <%= recipe.mash_profile %></li>
+            <li><strong>Forralás:</strong> <%= recipe.boil_time %></li>
+            <li><strong>Erjesztési hőmérséklet:</strong> <%= recipe.fermentation_temp %></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="recipe-right">
+        <div class="recipe-image-box">
+          <img src="/images/recipe.svg" alt="<%= recipe.name %>">
+          <p class="recipe-image-caption"><%= recipe.name %></p>
+        </div>
+
+        <div class="recipe-comments-box">
+          <h4>Kommentek (<%= recipe.comments.size %>)</h4>
+          <% recipe.comments.each do |comment| %>
+            <div class="comment-item">
+              <strong><%= comment.user.username %></strong>
+              <span class="rating">(<%= comment.rating %>/5 ★)</span>
+              <small><%= comment.created_at.strftime("%Y-%m-%d") %></small>
+              <p><%= comment.text %></p>
+            </div>
+          <% end %>
+
+          <%= form_with model: @comment, url: add_recipe_comment_path, method: :post, class: "comment-form" do |form| %>
+            <%= form.hidden_field :recipe_id, value: recipe.id %>
+            <%= form.select :rating, [["5 ★ - Kiváló", 5], ["4 ★ - Jó", 4], ["3 ★ - Átlagos", 3], ["2 ★ - Gyenge", 2], ["1 ★ - Rossz", 1]] %>
+            <%= form.text_field :text, placeholder: "Írj kommentet...", required: true %>
+            <%= form.submit "Komment", class: "btn btn-secondary btn-sm" %>
+          <% end %>
+        </div>
+      </div>
+    </article>
+  <% end %>
+
+  <% if @recipes.empty? %>
+    <p class="empty-msg">Nincs a keresési feltételnek megfelelő recept.</p>
+  <% end %>
+</section>

@@ -1,0 +1,93 @@
+<% content_for :title, "Új recept post - #{@site_info.title}" %>
+
+<section class="recipe-post-section">
+  <%= form_with model: @recipe, url: recipes_path, method: :post, multipart: true, class: "recipe-post-card" do |form| %>
+    <div class="recipe-post-header">
+      <h2>Új recept post</h2>
+    </div>
+
+    <!-- Látványterv szerinti felépítés: bal oldalon Cím + adatok, jobb oldalon Képfeltöltés + Leírás -->
+    <div class="recipe-post-grid">
+      <div class="recipe-post-left">
+        <div class="form-group">
+          <%= form.label :name, "Recept neve (Cím)" %>
+          <%= form.text_field :name, placeholder: "Pl. Házi Arany IPA", required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :style, "Stílus" %>
+          <%= form.text_field :style, placeholder: "Pl. American IPA, Stout, Lager", required: true %>
+        </div>
+
+        <div class="form-row-inline">
+          <div class="form-group">
+            <%= form.label :batch_size, "Cél mennyiség (L)" %>
+            <%= form.number_field :batch_size, min: 1 %>
+          </div>
+          <div class="form-group">
+            <%= form.label :og, "Várható OG" %>
+            <%= form.text_field :og %>
+          </div>
+          <div class="form-group">
+            <%= form.label :fg, "Várható FG" %>
+            <%= form.text_field :fg %>
+          </div>
+        </div>
+
+        <h4>Hozzávalók</h4>
+        <div class="form-group">
+          <%= form.label :malts, "Maláták (kg)" %>
+          <%= form.text_field :malts, placeholder: "Pl. Pale Ale maláta (4.5 kg)" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :hops, "Komlók (g, forralási idő)" %>
+          <%= form.text_field :hops, placeholder: "Pl. Citra (40 g - 60 perc)" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :yeast, "Élesztő" %>
+          <%= form.text_field :yeast, placeholder: "Pl. SafAle US-05" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :additives, "Adalékok" %>
+          <%= form.text_field :additives, placeholder: "Pl. Ír moszat (5 g)" %>
+        </div>
+      </div>
+
+      <div class="recipe-post-right">
+        <div class="upload-box">
+          <h4>Képfeltöltés</h4>
+          <p>Válasszon képet a kész sörről:</p>
+          <%= file_field_tag :image %>
+        </div>
+
+        <div class="description-input-box">
+          <h4>Leírás és főzési lépések</h4>
+          <div class="form-group">
+            <%= form.label :mash_profile, "Cefrézési profil (hőfok / idő)" %>
+            <%= form.text_field :mash_profile, placeholder: "Pl. 66 °C / 60 perc" %>
+          </div>
+          <div class="form-group">
+            <%= form.label :boil_time, "Forralási idő" %>
+            <%= form.text_field :boil_time, placeholder: "Pl. 60 perc" %>
+          </div>
+          <div class="form-group">
+            <%= form.label :fermentation_temp, "Erjesztési hőmérséklet" %>
+            <%= form.text_field :fermentation_temp, placeholder: "Pl. 19 °C (14 nap)" %>
+          </div>
+          <div class="form-group">
+            <%= form.label :description, "Részletes leírás" %>
+            <%= form.text_area :description, rows: 4, placeholder: "Írja le a főzés menetét és tippjeit..." %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-post-actions">
+      <%= link_to "Mégse", recipes_path, class: "btn btn-outline" %>
+      <%= form.submit "Post", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</section>
